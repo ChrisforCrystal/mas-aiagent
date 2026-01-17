@@ -1,0 +1,39 @@
+# Default Configuration for MAS-ADK Agent
+# This file controls which components are enabled dynamically.
+
+agent:
+  name: "UnifiedDemoAgent"
+  model: "doubao-pro-1.5"
+  prompt:
+    - role: "system"
+      content: "You are a helpful AI assistant managed by config.yaml."
+
+memory:
+  # Turns to keep in hot memory before compression
+  short_term_ttl: 5
+  # Enable long-term memory (Knowledge Graph / Vector Store)
+  long_term_enabled: true
+  # Token threshold to trigger summarization
+  compression_threshold: 500
+
+knowledge:
+  # RAG Collection Name
+  collection_name: "demo_knowledge"
+  # Embedding Model
+  embedding_model: "doubao-embedding"
+
+a2a:
+  # Enable Agent-to-Agent communication
+  enabled: true
+  hub_name: "local_hub"
+
+tracing:
+  # Enable OpenTelemetry Console Exporter
+  enabled: true
+  exporter: "console"
+
+showcase:
+  enable_google: true
+  enable_volc: true
+  google_agent_name: "GoogleTravelConcierge"
+  volc_agent_name: "VolcTravelPlanner"

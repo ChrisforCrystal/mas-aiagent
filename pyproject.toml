@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mas_adk"
+version = "0.1.0"
+description = "Local-first adapter for veadk-python"
+authors = [{name = "User", email = "user@example.com"}]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "veadk-python>=1.0.0",
+    "opentelemetry-api",
+    "opentelemetry-sdk",
+    "pydantic"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
